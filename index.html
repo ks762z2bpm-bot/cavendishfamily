@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="icon" href="public/www.webp" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cavendish Family</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      #bolt-badge {
+        display: none !important;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #1a1a1a 0%, #2F2F2F 50%, #1a1a1a 100%);
+        background-attachment: fixed;
+        color: #ffffff;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background:
+          radial-gradient(circle at 20% 50%, rgba(254, 112, 40, 0.1) 0%, transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(254, 112, 40, 0.15) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(47, 47, 47, 0.4);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(254, 112, 40, 0.3);
+        padding: 1rem 2rem;
+        z-index: 1000;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      nav {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .logo-section img {
+        height: 50px;
+        filter: drop-shadow(0 0 10px rgba(254, 112, 40, 0.5));
+      }
+
+      .logo-section h1 {
+        font-size: 1.8rem;
+        background: linear-gradient(135deg, #FE7028, #ff9955);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 700;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+      }
+
+      nav a {
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+        padding: 0.5rem 1rem;
+      }
+
+      nav a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 2px;
+        background: #FE7028;
+        transition: width 0.3s ease;
+      }
+
+      nav a:hover::after {
+        width: 80%;
+      }
+
+      nav a:hover {
+        color: #FE7028;
+      }
+
+      section {
+        min-height: 100vh;
+        padding: 8rem 2rem 4rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .glass-card {
+        background: rgba(47, 47, 47, 0.5);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(254, 112, 40, 0.3);
+        padding: 3rem;
+        max-width: 1200px;
+        width: 100%;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .glass-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 40px rgba(254, 112, 40, 0.3);
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+        text-align: center;
+        background: linear-gradient(135deg, #FE7028, #ff9955);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 700;
+      }
+
+      .hero {
+        text-align: center;
+        padding-top: 10rem;
+      }
+
+      .hero img {
+        height: 200px;
+        margin-bottom: 2rem;
+        filter: drop-shadow(0 0 30px rgba(254, 112, 40, 0.6));
+        animation: float 3s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%, 100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #FE7028, #ff9955);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero p {
+        font-size: 1.5rem;
+        color: #cccccc;
+        margin-bottom: 2rem;
+      }
+
+      .about-content {
+        line-height: 1.8;
+        font-size: 1.1rem;
+        color: #e0e0e0;
+      }
+
+      .about-content h3 {
+        color: #FE7028;
+        margin: 2rem 0 1rem;
+        font-size: 1.5rem;
+      }
+
+      .about-content p {
+        margin-bottom: 1.5rem;
+      }
+
+      .divider {
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #FE7028, transparent);
+        margin: 2rem 0;
+      }
+
+      .ceo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        width: 100%;
+        margin-top: 2rem;
+      }
+
+      .ceo-card {
+        background: rgba(47, 47, 47, 0.6);
+        backdrop-filter: blur(15px);
+        border-radius: 15px;
+        border: 1px solid rgba(254, 112, 40, 0.4);
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .ceo-card:hover {
+        transform: translateY(-10px);
+        border-color: #FE7028;
+        box-shadow: 0 10px 40px rgba(254, 112, 40, 0.4);
+      }
+
+      .ceo-card h3 {
+        font-size: 1.8rem;
+        color: #FE7028;
+        margin-bottom: 0.5rem;
+      }
+
+      .ceo-card p {
+        color: #cccccc;
+        font-size: 1.2rem;
+      }
+
+      .rules-list {
+        list-style: none;
+        margin-top: 2rem;
+      }
+
+      .rules-list li {
+        background: rgba(47, 47, 47, 0.6);
+        backdrop-filter: blur(10px);
+        border-left: 4px solid #FE7028;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        border-radius: 10px;
+        line-height: 1.8;
+        color: #e0e0e0;
+        transition: all 0.3s ease;
+      }
+
+      .rules-list li:hover {
+        background: rgba(47, 47, 47, 0.8);
+        transform: translateX(10px);
+      }
+
+      .rules-section h3 {
+        color: #FE7028;
+        margin: 2rem 0 1rem;
+        font-size: 1.5rem;
+        text-align: center;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #FE7028;
+        font-weight: 500;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 1rem;
+        background: rgba(47, 47, 47, 0.6);
+        border: 1px solid rgba(254, 112, 40, 0.3);
+        border-radius: 10px;
+        color: #ffffff;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #FE7028;
+        box-shadow: 0 0 20px rgba(254, 112, 40, 0.3);
+      }
+
+      .form-group textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 1.2rem;
+        background: linear-gradient(135deg, #FE7028, #ff6600);
+        border: none;
+        border-radius: 10px;
+        color: #ffffff;
+        font-size: 1.2rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(254, 112, 40, 0.5);
+      }
+
+      footer {
+        background: rgba(47, 47, 47, 0.6);
+        backdrop-filter: blur(20px);
+        border-top: 1px solid rgba(254, 112, 40, 0.3);
+        padding: 3rem 2rem;
+        text-align: center;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .footer-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .footer-btn {
+        background: rgba(47, 47, 47, 0.6);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(254, 112, 40, 0.4);
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        display: inline-block;
+      }
+
+      .footer-btn:hover {
+        background: #FE7028;
+        border-color: #FE7028;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 20px rgba(254, 112, 40, 0.4);
+      }
+
+      .footer-text {
+        color: #cccccc;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 768px) {
+        nav ul {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1.2rem;
+        }
+
+        h2 {
+          font-size: 2rem;
+        }
+
+        .glass-card {
+          padding: 2rem;
+        }
+
+        .ceo-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo-section">
+          <img src="public/www.webp" alt="Cavendish Logo">
+          <h1>Cavendish</h1>
+        </div>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#ceos">CEOs</a></li>
+          <li><a href="#rules">Rules</a></li>
+          <li><a href="#apply">Apply</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="container">
+      <section id="home" class="hero">
+        <img src="public/www.webp" alt="Cavendish Family Logo">
+        <h1>Cavendish Family</h1>
+        <p>Legacy • Excellence • Prestige</p>
+      </section>
+
+      <section id="about">
+        <div class="glass-card">
+          <h2>About Us</h2>
+          <div class="about-content">
+            <h3>The Cavendish Family</h3>
+            <p>
+              Rooted in a proud heritage and guided by generations of excellence, the Cavendish family has long been a pillar of tradition, integrity, and prosperity in San Fierro. With origins that trace back to European aristocracy, the Cavendishs have built a legacy founded on leadership, refinement, and enduring values.
+            </p>
+            <p>
+              For over a century, the family has played a prominent role in the development of the city's cultural, philanthropic, and economic landscape. From landmark real estate ventures to fine arts patronage and charitable initiatives, the Cavendish name is synonymous with prestige, responsibility, and forward-thinking vision.
+            </p>
+            <p>
+              Today, the Cavendish family remains committed to honoring its legacy while embracing innovation. With pride in our past and purpose for the future, we continue to lead with grace, generosity, and a steadfast dedication to excellence.
+            </p>
+
+            <div class="divider"></div>
+
+            <h3>من نحن – عائلة كافنديش</h3>
+            <p>
+              من جذور ضاربة في عمق التاريخ، وإرثٍ عريق يتناقل عبر الأجيال، تُمثّل عائلة كافنديش رمزًا للفخر، والأصالة، والازدهار في مدينة سان فيرو. تعود أصول العائلة إلى الأرستقراطية الأوروبية، وقد بنت عبر الزمن اسمًا مرموقًا يرتبط بالقيم الرفيعة والريادة والنزاهة.
+            </p>
+            <p>
+              لأكثر من قرن، لعبت العائلة دورًا محوريًا في نهضة المدينة ثقافيًا واقتصاديًا وإنسانيًا، من خلال استثمارات استراتيجية في العقارات، ودعم الفنون الراقية، والمبادرات الخيرية المؤثرة. لقد أصبح اسم "كافنديش" مرادفًا للفخامة والرؤية المسؤولة والتميّز المستدام.
+            </p>
+            <p>
+              واليوم، تواصل عائلة كافنديش التزامها العميق بإرثها المجيد، مع انفتاحها على روح الابتكار والتجديد. بفخرٍ في الماضي وإيمانٍ بالمستقبل، نمضي قُدمًا برؤية راسخة، وعطاءٍ متواصل، وتفانٍ في تحقيق التميّز.
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="ceos">
+        <div class="glass-card">
+          <h2>Leadership</h2>
+          <div class="ceo-grid">
+            <div class="ceo-card">
+                
+              <h3>Achraf Cavendish</h3>
+              <p>Ceo</p>
+            </div>
+            <div class="ceo-card">
+              <h3>Maradona Cavendish</h3>
+              <p>Owner</p>
+            </div>
+             <div class="ceo-card">
+              <h3>Rafa Cavendish</h3>
+              <p>Owner</p>
+            </div>
+            <div class="ceo-card">
+              <h3>Robert Cavendish</h3>
+              <p>Developer</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rules">
+        <div class="glass-card rules-section">
+          <h2>Rules & Guidelines</h2>
+          <h3>English Rules</h3>
+          <p style="color: #e0e0e0; margin-bottom: 1.5rem;">To ensure a safe and respectful environment for all users, please adhere to the following rules:</p>
+          <ul class="rules-list">
+            <li>The use of offensive, abusive, or insulting language toward any individual on the platform is strictly prohibited.</li>
+            <li>Publishing or promoting any content that includes hate speech, racial or sectarian discrimination, or incitement to violence or hatred is forbidden.</li>
+            <li>The distribution or sharing of any pornographic or immoral materials in any form is strictly prohibited.</li>
+            <li>Insulting, defaming, or disrespecting religions or religious beliefs in any way is not allowed.</li>
+            <li>Blackmail, threats, or any actions that may harm others psychologically, socially, or legally are strictly forbidden.</li>
+            <li>Sharing or publishing any user's personal information without their explicit consent is prohibited to protect privacy.</li>
+            <li>Sending unsolicited promotional messages or unlicensed commercial advertisements through the platform or its related communication channels is not allowed.</li>
+            <li>Impersonating any individual or entity, or falsely claiming to represent them without official authorization, is strictly prohibited.</li>
+            <li>All viewpoints must be respected. Attacking or mocking others' opinions is not allowed to maintain a civilized and constructive dialogue environment.</li>
+            <li>The platform administration reserves full authority to take appropriate action against any violations, including permanent bans if necessary.</li>
+          </ul>
+
+          <div class="divider"></div>
+
+          <h3>القوانين بالعربية</h3>
+          <p style="color: #e0e0e0; margin-bottom: 1.5rem;">حرصًا منا على توفير بيئة آمنة ومحترمة لجميع المستخدمين، يُرجى الالتزام بالقوانين التالية:</p>
+          <ul class="rules-list">
+            <li>يُمنع استخدام الألفاظ البذيئة أو المهينة، أو توجيه الإساءات اللفظية إلى أي فرد داخل المنصة.</li>
+            <li>يُحظر نشر أو الترويج لأي محتوى يتضمن الكراهية أو التمييز العنصري أو الطائفي أو التحريض على العنف أو الكراهية.</li>
+            <li>يُمنع منعًا تامًا نشر أو تداول أي مواد إباحية أو غير أخلاقية بجميع أشكالها.</li>
+            <li>يُمنع الإساءة إلى الأديان أو المعتقدات الدينية أو التشهير بها بأي شكل من الأشكال.</li>
+            <li>يُحظر ممارسة الابتزاز أو التهديد أو أي تصرف يؤدي إلى الإضرار بالآخرين نفسيًا أو اجتماعيًا أو قانونيًا.</li>
+            <li>يُمنع تداول أو نشر المعلومات الشخصية لأي مستخدم دون الحصول على إذن صريح منه، حفاظًا على الخصوصية.</li>
+            <li>يُمنع إرسال الرسائل الدعائية أو الإعلانات التجارية غير المرخصة داخل المنصة أو عبر وسائل التواصل المرتبطة بها.</li>
+            <li>يُمنع انتحال شخصية أي فرد أو جهة أو التظاهر بتمثيلها دون تفويض رسمي.</li>
+            <li>يجب احترام جميع وجهات النظر وعدم التهجم أو السخرية من آراء الآخرين، لضمان بيئة حوار حضارية.</li>
+            <li>تحتفظ إدارة المنصة بكامل الصلاحيات لاتخاذ الإجراءات اللازمة تجاه أي مخالفة، والتي قد تصل إلى الحظر الدائم.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="apply">
+        <div class="glass-card">
+          <h2>Apply to Join</h2>
+          <form id="applyForm">
+            <div class="form-group">
+              <label for="account">Account Name / اسم الحساب</label>
+              <input type="text" id="account" name="account" required>
+            </div>
+            <div class="form-group">
+              <label for="character">Character Name / اسم الشخصية</label>
+              <input type="text" id="character" name="character" required>
+            </div>
+            <div class="form-group">
+              <label for="playtime">Playtime / وقت اللعب</label>
+              <input type="text" id="playtime" name="playtime" required>
+            </div>
+            <div class="form-group">
+              <label for="discord">Discord</label>
+              <input type="text" id="discord" name="discord" required>
+            </div>
+            <div class="form-group">
+              <label for="history">History Violations Count / عدد مخالفات الهيستوري</label>
+              <input type="text" id="history" name="history" required>
+            </div>
+            <div class="form-group">
+              <label for="reason">Reason to Join / سبب الانضمام</label>
+              <textarea id="reason" name="reason" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit Application</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-buttons">
+          <a href="https://discord.gg/63AsYrYANv" target="_blank" class="footer-btn">Cavendish Discord</a>
+          <a href="https://discord.gg/qCU9DyrePt" target="_blank" class="footer-btn">Seven Discord</a>
+          <a href="https://mirror-cdn.multitheftauto.com/mtasa/main/mtasa-1.6.exe" class="footer-btn">Mta Sa</a>
+          <a href="#apply" class="footer-btn">Join Us</a>
+        </div>
+        <p class="footer-text">&copy; 2024 Cavendish Family. All rights reserved. Legacy, Excellence, Prestige.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("applyForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const account = document.getElementById("account").value;
+        const character = document.getElementById("character").value;
+        const playtime = document.getElementById("playtime").value;
+        const discord = document.getElementById("discord").value;
+        const history = document.getElementById("history").value;
+        const reason = document.getElementById("reason").value;
+
+        const webhookURL = "https://discord.com/api/webhooks/1447218246804705385/6io0Cm2o1Ti_u-CEPIiXVUnhs59iKZm01O5AOe5YBkya-naczKdwI25a6Nw9xINWrtQ4";
+
+        const content = `📥 **تقديم جديد لعائلة كافنديش**
+👤 **اسم الحساب:** ${account}
+🧍 **اسم الشخصية:** ${character}
+⏱️ **وقت اللعب:** ${playtime}
+🎮 **ديسكورد:** ${discord}
+🚫 **عدد مخالفات الهيستوري:** ${history}
+📝 **سبب الانضمام:** ${reason}`;
+
+        fetch(webhookURL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            content
+          })
+        }).then(() => {
+          alert("✅ تم إرسال التقديم بنجاح.");
+          document.getElementById("applyForm").reset();
+        }).catch(err => {
+          alert("❌ حدث خطأ أثناء الإرسال.");
+          console.error(err);
+        });
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
